@@ -1,0 +1,162 @@
+/* ------------------ GOOGLE FONT ------------------ */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;800&display=swap');
+
+/* ------------------ NAVBAR BASE ------------------ */
+.navbar {
+  position: fixed; /* stays on top */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  padding: 1rem 3rem; /* default desktop padding */
+}
+
+/* ------------------ LOGO ------------------ */
+.navbar-brand img {
+  height: 50px;
+  width: auto;
+ padding-left: 30px;
+}
+
+/* ------------------ NAV LINKS ------------------ */
+.nav-link {
+  position: relative;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 900;         
+  font-size: 30px;          
+  color: #000000;          
+  text-decoration: none;
+            
+  letter-spacing: 0.5px;    
+  transition: color 0.3s;
+}
+.navbar-nav li{
+    font-size: 25px;
+    color: #000000;
+}
+
+/* Hover underline effect */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: rgb(27, 23, 211);
+  transition: width 0.3s;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+.login-btn{
+    border-radius: 6%;
+    color: tomato;
+}
+
+/* ------------------ CENTER MENU ON DESKTOP ------------------ */
+.navbar-collapse {
+  justify-content: center !important;
+}
+
+/* ------------------ MOBILE DROPDOWN (right-aligned) ------------------ */
+@media (max-width: 991px) {
+  .navbar-collapse {
+    position: absolute;   /* floating dropdown */
+    top: 50px;            /* below navbar */
+    right: 0;             /* aligned to toggler */
+    width: auto;          /* fit content */
+    background-color: #fff;
+    z-index: 9999;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    border-radius: 5px;
+  }
+
+  .nav-link {
+    display: block;
+    text-align: left;
+    padding: 10px 20px;
+    white-space: nowrap;  /* prevent wrapping */
+    font-size: 18px;
+    margin: 5px 0;
+  }
+
+  /* Toggler stays on right */
+  .navbar-toggler {
+    margin-left: auto;
+    
+  }
+}
+
+/* ------------------ RESPONSIVE PADDING ------------------ */
+/* Extra small devices (phones, <576px) */
+@media (max-width: 575px) {
+  .navbar {
+    padding: 2rem 2rem;
+  }
+  #navbarNav {
+    right: 10px; 
+    padding: 20px;
+    top: 60px;
+  }
+}
+
+/* Small devices (landscape phones, 576px - 767px) */
+@media (min-width: 576px) and (max-width: 767px) {
+  .navbar {
+    padding: 0.5rem 1.5rem;
+  }
+   #navbarNav {
+    right: 10px; 
+    padding: 20px;
+    top: 60px;
+  }
+}
+
+/* Medium devices (tablets, 768px - 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+  .navbar {
+    padding: 0.75rem 2rem;
+  }
+   #navbarNav {
+    right: 10px; 
+    padding: 20px;
+    top: 60px;
+  }
+}
+
+/* Large devices (desktops, 992px - 1199px) */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .navbar {
+    padding: 1rem 2.5rem;
+  }
+
+  .navbar-collapse {
+    position: static;
+    background-color: transparent;
+  }
+   #navbarNav {
+    right: 10px; 
+    padding: 20px;
+    top: 60px;
+  }
+  
+}
+
+/* Extra large devices (>=1200px) */
+@media (min-width: 1200px) {
+  .navbar {
+    padding: 1rem 3rem;
+  }
+
+  .navbar-collapse {
+    position: static;
+    background-color: transparent;
+  }
+}
+
+/* ------------------ BODY PADDING (avoid content under navbar) ------------------ */
+
