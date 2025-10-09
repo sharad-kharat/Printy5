@@ -3,41 +3,36 @@
 
 /* ------------------ NAVBAR BASE ------------------ */
 .navbar {
-  position: fixed; /* stays on top */
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 9999;
   background-color: #fff;
   box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-  padding: 1rem 3rem; /* default desktop padding */
+  padding: 1rem 3rem;
+  font-family: 'Roboto', sans-serif;
 }
 
-/* ------------------ LOGO ------------------ */
+/* LOGO */
 .navbar-brand img {
   height: 50px;
   width: auto;
- padding-left: 30px;
+  padding-left: 30px;
 }
 
-/* ------------------ NAV LINKS ------------------ */
+/* NAV LINKS */
 .nav-link {
   position: relative;
-  font-family: 'Roboto', sans-serif;
-  font-weight: 900;         
-  font-size: 30px;          
-  color: #000000;          
+  font-weight: 200;
+  font-size: 30px;
+  color: #000;
   text-decoration: none;
-            
-  letter-spacing: 0.5px;    
+  letter-spacing: 0.5px;
   transition: color 0.3s;
 }
-.navbar-nav li{
-    font-size: 25px;
-    color: #000000;
-}
 
-/* Hover underline effect */
+/* Hover underline animation */
 .nav-link::after {
   content: "";
   position: absolute;
@@ -48,115 +43,132 @@
   background-color: rgb(27, 23, 211);
   transition: width 0.3s;
 }
-
 .nav-link:hover::after {
   width: 100%;
 }
-.login-btn{
-    border-radius: 6%;
-    color: tomato;
+
+/* LOGIN BUTTON */
+.login-btn {
+  border-radius: 6%;
+  color: tomato;
 }
 
-/* ------------------ CENTER MENU ON DESKTOP ------------------ */
+/* Center menu on desktop */
 .navbar-collapse {
   justify-content: center !important;
 }
 
-/* ------------------ MOBILE DROPDOWN (right-aligned) ------------------ */
+/* ------------------ DROPDOWN ------------------ */
+/* .nav-link.dropdown-toggle::after {
+  display: none !important;
+} */
+
+/* Arrow rotation */
+.dropdown-arrow {
+  display: inline-block;
+  font-size: 1.5rem;
+  margin-left: 6px;
+  transition: transform 0.25s ease;
+  transform-origin: center;
+  vertical-align: middle;
+  transform: rotate(0deg);
+}
+.nav-item.dropdown:hover .dropdown-arrow {
+  transform: rotate(180deg);
+}
+/* Make Services look like other nav links */
+.nav-link.dropdown-toggle {
+
+  color: #000;
+  position: relative;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: color 0.3s;
+}
+
+/* Hover underline animation like other links */
+.nav-link.dropdown-toggle::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: rgb(27, 23, 211);
+  transition: width 0.3s;
+}
+
+.nav-link.dropdown-toggle:hover::after {
+  width: 100%;
+}
+
+/* Desktop: dropdown centered under link on hover */
+@media (min-width: 992px) {
+  .nav-item.dropdown:hover .dropdown-menu {
+    display: block;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+  }
+}
+
+/* Mobile dropdown: full width and static */
 @media (max-width: 991px) {
   .navbar-collapse {
-    position: absolute;   /* floating dropdown */
-    top: 50px;            /* below navbar */
-    right: 0;             /* aligned to toggler */
-    width: auto;          /* fit content */
+    position: absolute;
+    top: 60px;
+    right: 10px;
+    width: auto;
     background-color: #fff;
     z-index: 9999;
     box-shadow: 0 2px 5px rgba(0,0,0,0.15);
-    border-radius: 5px;
+    border-radius: 8px;
+    padding: 20px;
   }
 
   .nav-link {
     display: block;
     text-align: left;
     padding: 10px 20px;
-    white-space: nowrap;  /* prevent wrapping */
     font-size: 18px;
     margin: 5px 0;
   }
 
-  /* Toggler stays on right */
-  .navbar-toggler {
-    margin-left: auto;
-    
+  .nav-item.dropdown .dropdown-menu {
+    position: static !important;
+    transform: none !important;
+    left: auto !important;
+    width: 100%;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    border-radius: 8px;
+    padding: 10px 0;
   }
 }
 
 /* ------------------ RESPONSIVE PADDING ------------------ */
-/* Extra small devices (phones, <576px) */
 @media (max-width: 575px) {
-  .navbar {
-    padding: 2rem 2rem;
-  }
-  #navbarNav {
-    right: 10px; 
-    padding: 20px;
-    top: 60px;
-  }
-}
-
-/* Small devices (landscape phones, 576px - 767px) */
-@media (min-width: 576px) and (max-width: 767px) {
-  .navbar {
-    padding: 0.5rem 1.5rem;
-  }
-   #navbarNav {
-    right: 10px; 
-    padding: 20px;
-    top: 60px;
-  }
-}
-
-/* Medium devices (tablets, 768px - 991px) */
-@media (min-width: 768px) and (max-width: 991px) {
-  .navbar {
-    padding: 0.75rem 2rem;
-  }
-   #navbarNav {
-    right: 10px; 
-    padding: 20px;
-    top: 60px;
-  }
-}
-
-/* Large devices (desktops, 992px - 1199px) */
-@media (min-width: 992px) and (max-width: 1199px) {
-  .navbar {
-    padding: 1rem 2.5rem;
-  }
-
-  .navbar-collapse {
-    position: static;
-    background-color: transparent;
-  }
-   #navbarNav {
-    right: 10px; 
-    padding: 20px;
-    top: 60px;
-  }
+  .navbar { padding: 1rem 1.5rem; }
+  .navbar-brand img { height: 40px; padding-left: 10px; }
   
 }
 
-/* Extra large devices (>=1200px) */
-@media (min-width: 1200px) {
-  .navbar {
-    padding: 1rem 3rem;
-  }
-
-  .navbar-collapse {
-    position: static;
-    background-color: transparent;
-  }
+@media (min-width: 576px) and (max-width: 767px) {
+  .navbar { padding: 1rem 2rem; }
+  .navbar-brand img { height: 45px; }
+  
 }
 
-/* ------------------ BODY PADDING (avoid content under navbar) ------------------ */
+@media (min-width: 768px) and (max-width: 991px) {
+  .navbar { padding: 1rem 2.5rem; }
+ 
+}
 
+@media (min-width: 992px) and (max-width: 1199px) {
+  .navbar { padding: 1rem 2.5rem; }
+  
+}
+
+@media (min-width: 1200px) {
+  .navbar { padding: 1rem 3rem; }
+  
+}
