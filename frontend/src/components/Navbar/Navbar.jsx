@@ -54,12 +54,12 @@ const Navbar = () => {
               </a>
               <ul className="dropdown-menu" aria-labelledby="servicesDropdown">
                 <li>
-                  <Link className="dropdown-item" to="/design-service">
+                  <Link className="dropdown-item" to="/designservice">
                     Design Service
                   </Link>
                 </li>
                 <li>
-                  <Link className="dropdown-item" to="/printing-service">
+                  <Link className="dropdown-item" to="/Printingservice">
                     Printing Service
                   </Link>
                 </li>
