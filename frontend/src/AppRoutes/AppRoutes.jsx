@@ -9,6 +9,10 @@ import Footer from '../components/Footer/Footer';
 import Navbar from '../components/Navbar/navbar';
 import DesignService from '../Pages/DesignService.jsx';
 import PrintingService from '../Pages/PrintingService.jsx';
+import RegisterAsUser from '../Pages/RegisterAsUser.jsx';
+import RegisterAsDesiner from '../Pages/registerAsDesiner.jsx';
+import DesinerDashbord from '../Pages/DesinerDashbord.jsx';
+import Login from '../Pages/Login.jsx';
 
 const AppRoutes = () => {
   return (
@@ -22,7 +26,10 @@ const AppRoutes = () => {
         <Route path='contact' element={<Contact />} />
         <Route path='designservice'element={<DesignService />} />
         <Route path='Printingservice' element={<PrintingService />} />
-
+       <Route path='registerasuser' element={<RegisterAsUser />} />
+       <Route path='registerasdesiner'element={<RegisterAsDesiner />} />
+       <Route path='desinerdashbord'  element={<DesinerDashbord />} />
+       <Route path='login' element={<Login />} />
       </Routes>
       </div>
       <Footer />
